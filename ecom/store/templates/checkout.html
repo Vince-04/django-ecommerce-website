@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout - ShopHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="mb-4">Checkout</h1>
+    
+    {% if orders %}
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Order Summary</h5>
+                        {% for order in orders %}
+                        <div class="row mb-3 border-bottom pb-3">
+                            <div class="col-md-2">
+                                {% if order.product.image %}
+                                    <img src="{{ order.product.image.url }}" class="img-fluid rounded" alt="{{ order.product.name }}">
+                                {% else %}
+                                    <div class="bg-secondary rounded d-flex align-items-center justify-content-center" style="height: 80px;">
+                                        <i class="fas fa-image text-white"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <h6>{{ order.product.name }}</h6>
+                                <p class="text-muted mb-0">{{ order.product.category.name }}</p>
+                            </div>
+                            <div class="col-md-2">
+                                <p class="mb-0">Qty: {{ order.quantity }}</p>
+                                <p class="mb-0"><strong>${{ order.price }}</strong></p>
+                            </div>
+                            <div class="col-md-2 text-end">
+                                <p class="mb-0"><strong>${{ order.price|floatformat:2 }}</strong></p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Order Total</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <span>${{ total|floatformat:2 }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Shipping:</span>
+                            <span>Free</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <strong>Total:</strong>
+                            <strong>${{ total|floatformat:2 }}</strong>
+                        </div>
+                        <a href="{% url 'process_order' %}" class="btn btn-success w-100">
+                            <i class="fas fa-check me-2"></i>Place Order
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-shopping-cart mb-3" style="font-size: 4rem; color: #ccc;"></i>
+            <h3>Your cart is empty</h3>
+            <p class="text-muted">Add some products to your cart to proceed with checkout.</p>
+            <a href="{% url 'home' %}" class="btn btn-primary">
+                <i class="fas fa-shopping-bag me-2"></i>Continue Shopping
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
