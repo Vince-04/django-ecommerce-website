@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Categories - ForkHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">All Categories</h1>
+    
+    <div class="row">
+        {% for category in categories %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                      <i class="fas fa-tags mb-3" style="font-size: 3rem; color:rgb(255, 85, 7)"></i>
+                    <h5 class="card-title">{{ category.name }}</h5>
+                    <p class="card-text text-muted">
+                        {{ category.product_set.count }} product{{ category.product_set.count|pluralize }}
+                    </p>
+                    {% if category.name == 'Electronics' %}
+                        <a href="{% url 'category' 'electronics' %}" class="btn btn-outline-primary" style="border-color: rgb(255, 85, 7); color: rgb(255, 85, 7);">Browse Products</a>
+                    {% elif category.name == 'Clothing' %}
+                        <a href="{% url 'category' 'clothing' %}" class="btn btn-outline-primary" style="border-color: rgb(255, 85, 7); color: rgb(255, 85, 7);">Browse Products</a>
+                    {% elif category.name == 'Books' %}
+                        <a href="{% url 'category' 'books' %}" class="btn btn-outline-primary" style="border-color: rgb(255, 85, 7); color: rgb(255, 85, 7);">Browse Products</a>
+                    {% elif category.name == 'Home & Garden' %}
+                        <a href="{% url 'category' 'home-garden' %}" class="btn btn-outline-primary" style="border-color: rgb(255, 85, 7); color: rgb(255, 85, 7);">Browse Products</a>
+                    {% elif category.name == 'Sports & Outdoors' %}
+                        <a href="{% url 'category' 'sports-outdoors' %}" class="btn btn-outline-primary" style="border-color: rgb(255, 85, 7); color: rgb(255, 85, 7);">Browse Products</a>
+                    {% else %}
+                        <a href="{% url 'category' category.name|slugify %}" class="btn btn-outline-primary" style="border-color: rgb(255, 85, 7); color: rgb(255, 85, 7);">Browse Products</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% if not categories %}
+    <div class="text-center py-5">
+        <i class="fas fa-tags mb-3" style="font-size: 4rem; color: #ccc;"></i>
+        <h3>No categories available</h3>
+        <p class="text-muted">Categories will appear here once they are added.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
